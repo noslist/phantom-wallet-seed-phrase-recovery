@@ -1,0 +1,8 @@
+# Offline reference parameters for phantom-wallet CLI flags
+wordlist: ./bip39-english.txt
+phrase: "abandon ability able about above absent absorb abstract absurd abuse access ?"
+passphrase: ""
+accounts: 3
+target: ""
+limit: 20
+format: table
