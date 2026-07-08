@@ -6,3 +6,10 @@ import (
 	"os"
 )
 
+func runCLI(args []string) int {
+	fs := flag.NewFlagSet("phantom-wallet-seed", flag.ContinueOnError)
+	wordlistPath := fs.String("wordlist", "bip39-english.txt", "path to 2048-line BIP39 wordlist file")
+	phraseRaw := fs.String("phrase", "", "12 or 24 word mnemonic pattern with ? for missing slots")
+	passphrase := fs.String("passphrase", "", "optional BIP39 extension passphrase")
+	accounts := fs.Uint("accounts", 3, "number of Solana SLIP-0010 accounts to derive")
+	target := fs.String("target", "", "optional Solana Base58 address filter")
