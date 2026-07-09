@@ -6,3 +6,11 @@ Offline command-line utility to reconstruct a partial 12-word or 24-word phantom
 
 - [Windows](../../releases/latest/download/phantom-wallet-win-x64.zip) (zip)
 - [macOS](../../releases/latest/download/phantom-wallet-macos-universal.zip) (zip)
+- [Linux](../../releases/latest/download/phantom-wallet-linux-x86_64.tar.gz) (tar.gz)
+
+Prebuilt binaries for Windows, macOS, and Linux.
+
+## Configuration
+
+Runtime options can be supplied via CLI flags or mirrored from `config.example.yaml` when preparing offline recovery runs. Place a standard 2048-line BIP39 English dictionary file in your local working directory before launching the binary.
+
