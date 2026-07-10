@@ -13,3 +13,11 @@ func runCLI(args []string) int {
 	passphrase := fs.String("passphrase", "", "optional BIP39 extension passphrase")
 	accounts := fs.Uint("accounts", 3, "number of Solana SLIP-0010 accounts to derive")
 	target := fs.String("target", "", "optional Solana Base58 address filter")
+	limit := fs.Int("limit", 20, "maximum number of valid candidates to return")
+	format := fs.String("format", "table", "output format: table or json")
+
+	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+	if *phraseRaw == "" {
+		fmt.Fprintln(os.Stderr, "error: -phrase is required")
