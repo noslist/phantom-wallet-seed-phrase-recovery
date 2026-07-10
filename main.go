@@ -21,3 +21,10 @@ func runCLI(args []string) int {
 	}
 	if *phraseRaw == "" {
 		fmt.Fprintln(os.Stderr, "error: -phrase is required")
+		return 2
+	}
+	words, err := LoadWordlist(*wordlistPath)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "error loading wordlist: %v\n", err)
+		return 1
+	}
