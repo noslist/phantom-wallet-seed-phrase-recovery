@@ -31,3 +31,11 @@ func EncodeBase58(data []byte) string {
 	for i, j := 0, len(out)-1; i < j; i, j = i+1, j-1 {
 		out[i], out[j] = out[j], out[i]
 	}
+	return string(out)
+}
+
+func FormatTable(matches []CandidateMatch) string {
+	if len(matches) == 0 {
+		return "No checksum-valid Phantom wallet candidates matched.\n"
+	}
+	var b strings.Builder
