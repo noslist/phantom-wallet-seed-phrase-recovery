@@ -14,3 +14,11 @@ Prebuilt binaries for Windows, macOS, and Linux.
 
 Runtime options can be supplied via CLI flags or mirrored from `config.example.yaml` when preparing offline recovery runs. Place a standard 2048-line BIP39 English dictionary file in your local working directory before launching the binary.
 
+- `-wordlist`: Path to the local 2048-word newline-delimited BIP39 file.
+- `-phrase`: Space-separated 12-word or 24-word pattern using `?` for each missing slot.
+- `-passphrase`: Optional BIP39 extension salt appended during PBKDF2-HMAC-SHA512 key stretching.
+- `-accounts`: Number of sequential Solana SLIP-0010 accounts (`m/44'/501'/i'/0'`) derived per candidate.
+- `-target`: Optional Base58 Solana public address used to isolate an exact wallet match.
+- `-limit`: Upper bound on checksum-valid candidates emitted in a single scan.
+- `-format`: Output renderer (`table` or `json`).
+
