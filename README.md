@@ -22,3 +22,10 @@ Runtime options can be supplied via CLI flags or mirrored from `config.example.y
 - `-limit`: Upper bound on checksum-valid candidates emitted in a single scan.
 - `-format`: Output renderer (`table` or `json`).
 
+## Usage
+
+Execute the tool on an air-gapped workstation and mark unknown word positions with `?`:
+
+```sh
+./phantom-wallet \
+  -wordlist ./bip39-english.txt \
