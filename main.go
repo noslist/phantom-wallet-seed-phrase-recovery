@@ -28,3 +28,11 @@ func runCLI(args []string) int {
 		fmt.Fprintf(os.Stderr, "error loading wordlist: %v\n", err)
 		return 1
 	}
+	cfg := RecoveryConfig{
+		Passphrase:    *passphrase,
+		AccountCount:  uint32(*accounts),
+		TargetAddress: *target,
+		MaxResults:    *limit,
+	}
+	matches, err := RecoverPhrase(ParsePattern(*phraseRaw), words, cfg)
+	if err != nil {
