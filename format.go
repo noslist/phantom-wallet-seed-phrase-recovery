@@ -39,3 +39,11 @@ func FormatTable(matches []CandidateMatch) string {
 		return "No checksum-valid Phantom wallet candidates matched.\n"
 	}
 	var b strings.Builder
+	for i, m := range matches {
+		fmt.Fprintf(&b, "Candidate #%d: %s\n", i+1, m.Mnemonic)
+		for _, acct := range m.Accounts {
+			fmt.Fprintf(&b, "  [%d] %-16s %s\n", acct.Index, acct.Path, acct.Address)
+		}
+	}
+	return b.String()
+}
