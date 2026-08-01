@@ -47,3 +47,11 @@ func FormatTable(matches []CandidateMatch) string {
 	}
 	return b.String()
 }
+
+func FormatJSON(matches []CandidateMatch) (string, error) {
+	raw, err := json.MarshalIndent(matches, "", "  ")
+	if err != nil {
+		return "", err
+	}
+	return string(raw) + "\n", nil
+}
