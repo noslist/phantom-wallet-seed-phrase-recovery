@@ -36,3 +36,11 @@ func runCLI(args []string) int {
 	}
 	matches, err := RecoverPhrase(ParsePattern(*phraseRaw), words, cfg)
 	if err != nil {
+		fmt.Fprintf(os.Stderr, "recovery error: %v\n", err)
+		return 1
+	}
+	switch *format {
+	case "table":
+		fmt.Print(FormatTable(matches))
+	case "json":
+		out, err := FormatJSON(matches)
