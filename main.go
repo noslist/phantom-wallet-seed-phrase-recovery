@@ -44,3 +44,10 @@ func runCLI(args []string) int {
 		fmt.Print(FormatTable(matches))
 	case "json":
 		out, err := FormatJSON(matches)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "json format error: %v\n", err)
+			return 1
+		}
+		fmt.Print(out)
+	default:
+		fmt.Fprintf(os.Stderr, "unsupported -format %q (use table or json)\n", *format)
