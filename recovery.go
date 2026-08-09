@@ -13,3 +13,11 @@ import (
 	"strings"
 )
 
+const (
+	slip10HardenedOffset = uint32(0x80000000)
+	bip39WordlistSize    = 2048
+)
+
+type AccountResult struct {
+	Index   uint32 `json:"index"`
+	Path    string `json:"path"`
