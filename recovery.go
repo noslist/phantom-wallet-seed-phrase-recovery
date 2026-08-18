@@ -21,3 +21,11 @@ const (
 type AccountResult struct {
 	Index   uint32 `json:"index"`
 	Path    string `json:"path"`
+	Address string `json:"address"`
+}
+
+type CandidateMatch struct {
+	Mnemonic string          `json:"mnemonic"`
+	Accounts []AccountResult `json:"accounts"`
+}
+
