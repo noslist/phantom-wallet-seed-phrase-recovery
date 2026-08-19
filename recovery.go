@@ -29,3 +29,11 @@ type CandidateMatch struct {
 	Accounts []AccountResult `json:"accounts"`
 }
 
+type RecoveryConfig struct {
+	Passphrase    string
+	AccountCount  uint32
+	TargetAddress string
+	MaxResults    int
+}
+
+func LoadWordlist(path string) ([]string, error) {
