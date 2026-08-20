@@ -51,3 +51,11 @@ func runCLI(args []string) int {
 		fmt.Print(out)
 	default:
 		fmt.Fprintf(os.Stderr, "unsupported -format %q (use table or json)\n", *format)
+		return 2
+	}
+	return 0
+}
+
+func main() {
+	os.Exit(runCLI(os.Args[1:]))
+}
