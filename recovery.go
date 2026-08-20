@@ -37,3 +37,10 @@ type RecoveryConfig struct {
 }
 
 func LoadWordlist(path string) ([]string, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+
+	var words []string
