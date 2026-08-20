@@ -29,3 +29,11 @@ Execute the tool on an air-gapped workstation and mark unknown word positions wi
 ```sh
 ./phantom-wallet \
   -wordlist ./bip39-english.txt \
+  -phrase "abandon ability able about above absent absorb abstract absurd abuse access ?" \
+  -accounts 3 \
+  -format table
+```
+
+When two positions are missing, pass `-target` with a known Solana public key from your transaction history to isolate the matching mnemonic:
+
+```sh
