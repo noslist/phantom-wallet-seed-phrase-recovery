@@ -44,3 +44,11 @@ func LoadWordlist(path string) ([]string, error) {
 	defer f.Close()
 
 	var words []string
+	scanner := bufio.NewScanner(f)
+	for scanner.Scan() {
+		w := strings.TrimSpace(strings.ToLower(scanner.Text()))
+		if w != "" {
+			words = append(words, w)
+		}
+	}
+	if err := scanner.Err(); err != nil {
