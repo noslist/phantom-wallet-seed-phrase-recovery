@@ -13,3 +13,11 @@ func buildSyntheticWordlist() []string {
 	}
 	return out
 }
+
+func TestRecoverSingleMissingWordAndTargetFilter(t *testing.T) {
+	wordlist := buildSyntheticWordlist()
+	entropy := make([]byte, 16)
+	for i := range entropy {
+		entropy[i] = byte(i*7 + 3)
+	}
+	fullPhrase, err := BuildMnemonicFromEntropy(entropy, wordlist)
