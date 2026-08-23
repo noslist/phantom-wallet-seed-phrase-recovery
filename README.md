@@ -37,3 +37,11 @@ Execute the tool on an air-gapped workstation and mark unknown word positions wi
 When two positions are missing, pass `-target` with a known Solana public key from your transaction history to isolate the matching mnemonic:
 
 ```sh
+./phantom-wallet \
+  -wordlist ./bip39-english.txt \
+  -phrase "abandon ability ? about above absent absorb abstract absurd abuse ? accident" \
+  -target <KNOWN_SOLANA_PUBLIC_KEY> \
+  -accounts 2
+```
+
+| Windows | Linux | macOS |
