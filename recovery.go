@@ -52,3 +52,11 @@ func LoadWordlist(path string) ([]string, error) {
 		}
 	}
 	if err := scanner.Err(); err != nil {
+		return nil, err
+	}
+	if len(words) != bip39WordlistSize {
+		return nil, fmt.Errorf("expected %d BIP39 words, got %d", bip39WordlistSize, len(words))
+	}
+	return words, nil
+}
+
