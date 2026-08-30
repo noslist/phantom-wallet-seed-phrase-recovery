@@ -21,3 +21,10 @@ func TestRecoverSingleMissingWordAndTargetFilter(t *testing.T) {
 		entropy[i] = byte(i*7 + 3)
 	}
 	fullPhrase, err := BuildMnemonicFromEntropy(entropy, wordlist)
+	if err != nil {
+		t.Fatalf("BuildMnemonicFromEntropy failed: %v", err)
+	}
+	seed := MnemonicToSeed(fullPhrase, "")
+	expectedAcct, err := DeriveSolanaAccount(seed, 1)
+	if err != nil {
+		t.Fatalf("DeriveSolanaAccount failed: %v", err)
