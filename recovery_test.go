@@ -28,3 +28,11 @@ func TestRecoverSingleMissingWordAndTargetFilter(t *testing.T) {
 	expectedAcct, err := DeriveSolanaAccount(seed, 1)
 	if err != nil {
 		t.Fatalf("DeriveSolanaAccount failed: %v", err)
+	}
+
+	pattern := make([]string, len(fullPhrase))
+	copy(pattern, fullPhrase)
+	pattern[5] = "?"
+
+	matches, err := RecoverPhrase(pattern, wordlist, RecoveryConfig{
+		AccountCount:  2,
