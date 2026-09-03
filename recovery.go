@@ -60,3 +60,11 @@ func LoadWordlist(path string) ([]string, error) {
 	return words, nil
 }
 
+func BuildWordIndex(wordlist []string) map[string]int {
+	idx := make(map[string]int, len(wordlist))
+	for i, w := range wordlist {
+		idx[w] = i
+	}
+	return idx
+}
+
