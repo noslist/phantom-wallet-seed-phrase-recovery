@@ -68,3 +68,10 @@ func BuildWordIndex(wordlist []string) map[string]int {
 	return idx
 }
 
+func BuildMnemonicFromEntropy(entropy []byte, wordlist []string) ([]string, error) {
+	if len(wordlist) != bip39WordlistSize {
+		return nil, errors.New("wordlist must contain 2048 entries")
+	}
+	switch len(entropy) {
+	case 16, 20, 24, 28, 32:
+	default:
