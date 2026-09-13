@@ -36,3 +36,11 @@ func TestRecoverSingleMissingWordAndTargetFilter(t *testing.T) {
 
 	matches, err := RecoverPhrase(pattern, wordlist, RecoveryConfig{
 		AccountCount:  2,
+		TargetAddress: expectedAcct.Address,
+		MaxResults:    10,
+	})
+	if err != nil {
+		t.Fatalf("RecoverPhrase returned error: %v", err)
+	}
+	if len(matches) != 1 {
+		t.Fatalf("expected exactly 1 filtered match, got %d", len(matches))
