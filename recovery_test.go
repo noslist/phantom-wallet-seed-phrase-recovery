@@ -44,3 +44,10 @@ func TestRecoverSingleMissingWordAndTargetFilter(t *testing.T) {
 	}
 	if len(matches) != 1 {
 		t.Fatalf("expected exactly 1 filtered match, got %d", len(matches))
+	}
+	wantJoined := strings.Join(fullPhrase, " ")
+	if matches[0].Mnemonic != wantJoined {
+		t.Fatalf("recovered phrase mismatch: got %q, want %q", matches[0].Mnemonic, wantJoined)
+	}
+	if matches[0].Accounts[1].Path != "m/44'/501'/1'/0'" {
+		t.Fatalf("unexpected derivation path: %s", matches[0].Accounts[1].Path)
