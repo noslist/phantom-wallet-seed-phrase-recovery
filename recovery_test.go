@@ -51,3 +51,11 @@ func TestRecoverSingleMissingWordAndTargetFilter(t *testing.T) {
 	}
 	if matches[0].Accounts[1].Path != "m/44'/501'/1'/0'" {
 		t.Fatalf("unexpected derivation path: %s", matches[0].Accounts[1].Path)
+	}
+}
+
+func TestVerify24WordChecksumAndFormatting(t *testing.T) {
+	wordlist := buildSyntheticWordlist()
+	entropy := make([]byte, 32)
+	for i := range entropy {
+		entropy[i] = byte(255 - i*5)
