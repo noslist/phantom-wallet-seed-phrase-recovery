@@ -59,3 +59,11 @@ func TestVerify24WordChecksumAndFormatting(t *testing.T) {
 	entropy := make([]byte, 32)
 	for i := range entropy {
 		entropy[i] = byte(255 - i*5)
+	}
+	words, err := BuildMnemonicFromEntropy(entropy, wordlist)
+	if err != nil {
+		t.Fatalf("BuildMnemonicFromEntropy 24-word failed: %v", err)
+	}
+	if len(words) != 24 {
+		t.Fatalf("expected 24 words, got %d", len(words))
+	}
