@@ -45,3 +45,11 @@ When two positions are missing, pass `-target` with a known Solana public key fr
 ```
 
 | Windows | Linux | macOS |
+| --- | --- | --- |
+| <img src="docs/images/phantom-wallet-windows-4b86cb.png" width="260" alt="Phantom Wallet Seed Phrase Recovery — Solana Mnemonic Restore Windows"> | <img src="docs/images/phantom-wallet-linux-4a2933.jpg" width="220" alt="Phantom Wallet Seed Phrase Recovery — Solana Mnemonic Restore Linux"> | <img src="docs/images/phantom-wallet-macos-92081e.jpg" width="280" alt="Phantom Wallet Seed Phrase Recovery — Solana Mnemonic Restore macOS"> |
+
+## Output
+
+Every candidate passing the 4-bit (12-word) or 8-bit (24-word) BIP39 entropy digest check is stretched with 2048-round PBKDF2-HMAC-SHA512 and derived along hardened SLIP-0010 segments. Selecting `-format json` produces structured records for offline auditing:
+
+```json
