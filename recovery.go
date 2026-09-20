@@ -75,3 +75,11 @@ func BuildMnemonicFromEntropy(entropy []byte, wordlist []string) ([]string, erro
 	switch len(entropy) {
 	case 16, 20, 24, 28, 32:
 	default:
+		return nil, fmt.Errorf("invalid entropy byte length: %d", len(entropy))
+	}
+	csBits := len(entropy) / 4
+	sum := sha256.Sum256(entropy)
+	buf := make([]byte, len(entropy)+1)
+	copy(buf, entropy)
+	buf[len(entropy)] = sum[0]
+
