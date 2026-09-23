@@ -83,3 +83,11 @@ func BuildMnemonicFromEntropy(entropy []byte, wordlist []string) ([]string, erro
 	copy(buf, entropy)
 	buf[len(entropy)] = sum[0]
 
+	wordCount := (len(entropy)*8 + csBits) / 11
+	out := make([]string, wordCount)
+	for w := 0; w < wordCount; w++ {
+		val := 0
+		for b := 0; b < 11; b++ {
+			pos := w*11 + b
+			bit := (int(buf[pos/8]) >> (7 - (pos % 8))) & 1
+			val = (val << 1) | bit
