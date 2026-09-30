@@ -53,3 +53,11 @@ When two positions are missing, pass `-target` with a known Solana public key fr
 Every candidate passing the 4-bit (12-word) or 8-bit (24-word) BIP39 entropy digest check is stretched with 2048-round PBKDF2-HMAC-SHA512 and derived along hardened SLIP-0010 segments. Selecting `-format json` produces structured records for offline auditing:
 
 ```json
+[
+  {
+    "mnemonic": "abandon ability able about above absent absorb abstract absurd abuse access act",
+    "accounts": [
+      {
+        "index": 0,
+        "path": "m/44'/501'/0'/0'",
+        "address": "<DERIVED_BASE58_SOLANA_ADDRESS>"
