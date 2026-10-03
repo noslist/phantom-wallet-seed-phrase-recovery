@@ -91,3 +91,11 @@ func BuildMnemonicFromEntropy(entropy []byte, wordlist []string) ([]string, erro
 			pos := w*11 + b
 			bit := (int(buf[pos/8]) >> (7 - (pos % 8))) & 1
 			val = (val << 1) | bit
+		}
+		out[w] = wordlist[val]
+	}
+	return out, nil
+}
+
+func VerifyMnemonic(words []string, wordIndex map[string]int) (bool, error) {
+	n := len(words)
