@@ -67,3 +67,10 @@ func TestVerify24WordChecksumAndFormatting(t *testing.T) {
 	if len(words) != 24 {
 		t.Fatalf("expected 24 words, got %d", len(words))
 	}
+	idx := BuildWordIndex(wordlist)
+	ok, err := VerifyMnemonic(words, idx)
+	if err != nil || !ok {
+		t.Fatalf("expected valid 24-word checksum, ok=%v err=%v", ok, err)
+	}
+
+	tampered := make([]string, len(words))
