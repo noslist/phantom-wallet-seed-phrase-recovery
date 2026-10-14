@@ -74,3 +74,11 @@ func TestVerify24WordChecksumAndFormatting(t *testing.T) {
 	}
 
 	tampered := make([]string, len(words))
+	copy(tampered, words)
+	if tampered[23] == wordlist[0] {
+		tampered[23] = wordlist[1]
+	} else {
+		tampered[23] = wordlist[0]
+	}
+	ok, err = VerifyMnemonic(tampered, idx)
+	if err != nil {
