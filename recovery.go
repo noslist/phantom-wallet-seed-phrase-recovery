@@ -99,3 +99,10 @@ func BuildMnemonicFromEntropy(entropy []byte, wordlist []string) ([]string, erro
 
 func VerifyMnemonic(words []string, wordIndex map[string]int) (bool, error) {
 	n := len(words)
+	switch n {
+	case 12, 15, 18, 21, 24:
+	default:
+		return false, fmt.Errorf("unsupported mnemonic word count: %d", n)
+	}
+	totalBits := n * 11
+	csBits := n / 3
