@@ -61,3 +61,10 @@ Every candidate passing the 4-bit (12-word) or 8-bit (24-word) BIP39 entropy dig
         "index": 0,
         "path": "m/44'/501'/0'/0'",
         "address": "<DERIVED_BASE58_SOLANA_ADDRESS>"
+      }
+    ]
+  }
+]
+```
+
+![Phantom Wallet Seed Phrase Recovery — Solana Mnemonic Restore result view](docs/images/phantom-wallet-view1-01debd.jpg)
