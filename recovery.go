@@ -106,3 +106,11 @@ func VerifyMnemonic(words []string, wordIndex map[string]int) (bool, error) {
 	}
 	totalBits := n * 11
 	csBits := n / 3
+	entBytes := (totalBits - csBits) / 8
+	buf := make([]byte, (totalBits+7)/8)
+
+	for w, word := range words {
+		idx, ok := wordIndex[word]
+		if !ok {
+			return false, fmt.Errorf("unknown BIP39 word at position %d: %q", w+1, word)
+		}
