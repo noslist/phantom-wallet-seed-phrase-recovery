@@ -114,3 +114,11 @@ func VerifyMnemonic(words []string, wordIndex map[string]int) (bool, error) {
 		if !ok {
 			return false, fmt.Errorf("unknown BIP39 word at position %d: %q", w+1, word)
 		}
+		for b := 0; b < 11; b++ {
+			if ((idx >> (10 - b)) & 1) == 1 {
+				pos := w*11 + b
+				buf[pos/8] |= 1 << (7 - (pos % 8))
+			}
+		}
+	}
+	sum := sha256.Sum256(buf[:entBytes])
