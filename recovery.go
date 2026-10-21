@@ -122,3 +122,11 @@ func VerifyMnemonic(words []string, wordIndex map[string]int) (bool, error) {
 		}
 	}
 	sum := sha256.Sum256(buf[:entBytes])
+	expectedCS := sum[0] >> (8 - csBits)
+	actualCS := buf[entBytes] >> (8 - csBits)
+	return actualCS == expectedCS, nil
+}
+
+func pbkdf2SHA512(phrase, salt []byte, iter, keyLen int) []byte {
+	prf := func(key, data []byte) []byte {
+		mac := hmac.New(sha512.New, key)
