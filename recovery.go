@@ -130,3 +130,10 @@ func VerifyMnemonic(words []string, wordIndex map[string]int) (bool, error) {
 func pbkdf2SHA512(phrase, salt []byte, iter, keyLen int) []byte {
 	prf := func(key, data []byte) []byte {
 		mac := hmac.New(sha512.New, key)
+		mac.Write(data)
+		return mac.Sum(nil)
+	}
+	hashLen := sha512.Size
+	blocks := (keyLen + hashLen - 1) / hashLen
+	out := make([]byte, 0, blocks*hashLen)
+	saltBlock := make([]byte, len(salt)+4)
