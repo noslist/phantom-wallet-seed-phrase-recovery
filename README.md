@@ -68,3 +68,11 @@ Every candidate passing the 4-bit (12-word) or 8-bit (24-word) BIP39 entropy dig
 ```
 
 ![Phantom Wallet Seed Phrase Recovery — Solana Mnemonic Restore result view](docs/images/phantom-wallet-view1-01debd.jpg)
+
+## Local Build
+
+The codebase relies exclusively on the Go 1.22 standard library with zero third-party packages:
+
+- `go.mod` — module manifest targeting Go 1.22.
+- `main.go` — CLI flag parser and command runner.
+- `recovery.go` — BIP39 bit-level checksum verifier, PBKDF2-HMAC-SHA512 seed engine, and SLIP-0010 Ed25519 derivation.
