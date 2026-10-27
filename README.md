@@ -76,3 +76,11 @@ The codebase relies exclusively on the Go 1.22 standard library with zero third-
 - `go.mod` — module manifest targeting Go 1.22.
 - `main.go` — CLI flag parser and command runner.
 - `recovery.go` — BIP39 bit-level checksum verifier, PBKDF2-HMAC-SHA512 seed engine, and SLIP-0010 Ed25519 derivation.
+- `format.go` — Base58 encoder plus tabular and JSON formatters.
+- `recovery_test.go` — unit tests covering 12-word wildcard recovery, 24-word checksum validation, and address filtering.
+
+Run the test suite and build locally:
+
+```sh
+go test ./...
+go build ./...
