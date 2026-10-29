@@ -137,3 +137,11 @@ func pbkdf2SHA512(phrase, salt []byte, iter, keyLen int) []byte {
 	blocks := (keyLen + hashLen - 1) / hashLen
 	out := make([]byte, 0, blocks*hashLen)
 	saltBlock := make([]byte, len(salt)+4)
+	copy(saltBlock, salt)
+
+	for block := 1; block <= blocks; block++ {
+		binary.BigEndian.PutUint32(saltBlock[len(salt):], uint32(block))
+		u := prf(phrase, saltBlock)
+		t := make([]byte, hashLen)
+		copy(t, u)
+		for i := 1; i < iter; i++ {
