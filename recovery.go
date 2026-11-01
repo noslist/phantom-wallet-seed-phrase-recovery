@@ -145,3 +145,11 @@ func pbkdf2SHA512(phrase, salt []byte, iter, keyLen int) []byte {
 		t := make([]byte, hashLen)
 		copy(t, u)
 		for i := 1; i < iter; i++ {
+			u = prf(phrase, u)
+			for j := 0; j < hashLen; j++ {
+				t[j] ^= u[j]
+			}
+		}
+		out = append(out, t...)
+	}
+	return out[:keyLen]
