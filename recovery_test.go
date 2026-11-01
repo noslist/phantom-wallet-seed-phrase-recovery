@@ -82,3 +82,10 @@ func TestVerify24WordChecksumAndFormatting(t *testing.T) {
 	}
 	ok, err = VerifyMnemonic(tampered, idx)
 	if err != nil {
+		t.Fatalf("unexpected error on tampered phrase: %v", err)
+	}
+	if ok {
+		t.Fatalf("expected tampered checksum to fail")
+	}
+
+	matches, err := RecoverPhrase(words, wordlist, RecoveryConfig{AccountCount: 1})
