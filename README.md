@@ -84,3 +84,11 @@ Run the test suite and build locally:
 ```sh
 go test ./...
 go build ./...
+```
+
+## Limitations
+
+- Wildcard recovery accepts at most two `?` slots (`2,048` combinations for one missing slot; `4,194,304` combinations for two missing slots) so scans remain bounded on consumer CPUs.
+- Derivation targets Phantom's standard hardened Solana path (`m/44'/501'/i'/0'`); non-hardened or legacy derivation schemes are not included.
+- Without `-target`, a single missing word in a 12-word phrase yields roughly 128 checksum-valid candidates that require manual account inspection.
+- Released under the [MIT License](LICENSE).
