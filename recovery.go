@@ -153,3 +153,10 @@ func pbkdf2SHA512(phrase, salt []byte, iter, keyLen int) []byte {
 		out = append(out, t...)
 	}
 	return out[:keyLen]
+}
+
+func MnemonicToSeed(words []string, passphrase string) []byte {
+	sentence := []byte(strings.Join(words, " "))
+	salt := []byte("mnemonic" + passphrase)
+	return pbkdf2SHA512(sentence, salt, 2048, 64)
+}
