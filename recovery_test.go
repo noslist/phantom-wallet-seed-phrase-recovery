@@ -89,3 +89,11 @@ func TestVerify24WordChecksumAndFormatting(t *testing.T) {
 	}
 
 	matches, err := RecoverPhrase(words, wordlist, RecoveryConfig{AccountCount: 1})
+	if err != nil || len(matches) != 1 {
+		t.Fatalf("exact 24-word verification failed: len=%d err=%v", len(matches), err)
+	}
+	jsonOut, err := FormatJSON(matches)
+	if err != nil || !strings.Contains(jsonOut, matches[0].Accounts[0].Address) {
+		t.Fatalf("FormatJSON missing derived Solana address: err=%v", err)
+	}
+}
