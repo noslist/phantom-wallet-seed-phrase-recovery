@@ -160,3 +160,11 @@ func MnemonicToSeed(words []string, passphrase string) []byte {
 	salt := []byte("mnemonic" + passphrase)
 	return pbkdf2SHA512(sentence, salt, 2048, 64)
 }
+
+func DeriveSolanaAccount(seed []byte, accountIndex uint32) (AccountResult, error) {
+	if len(seed) != 64 {
+		return AccountResult{}, errors.New("BIP39 seed must be 64 bytes")
+	}
+	mac := hmac.New(sha512.New, []byte("ed25519 seed"))
+	mac.Write(seed)
+	sum := mac.Sum(nil)
