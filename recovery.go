@@ -168,3 +168,11 @@ func DeriveSolanaAccount(seed []byte, accountIndex uint32) (AccountResult, error
 	mac := hmac.New(sha512.New, []byte("ed25519 seed"))
 	mac.Write(seed)
 	sum := mac.Sum(nil)
+	key := sum[:32]
+	chainCode := sum[32:]
+
+	segments := []uint32{44, 501, accountIndex, 0}
+	buf := make([]byte, 37)
+	for _, seg := range segments {
+		buf[0] = 0x00
+		copy(buf[1:33], key)
