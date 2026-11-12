@@ -184,3 +184,10 @@ func DeriveSolanaAccount(seed []byte, accountIndex uint32) (AccountResult, error
 		chainCode = childSum[32:]
 	}
 
+	signingKey := ed25519.NewKeyFromSeed(key)
+	pubKey := signingKey.Public().(ed25519.PublicKey)
+	return AccountResult{
+		Index:   accountIndex,
+		Path:    fmt.Sprintf("m/44'/501'/%d'/0'", accountIndex),
+		Address: EncodeBase58(pubKey),
+	}, nil
