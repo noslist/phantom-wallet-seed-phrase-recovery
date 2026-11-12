@@ -176,3 +176,11 @@ func DeriveSolanaAccount(seed []byte, accountIndex uint32) (AccountResult, error
 	for _, seg := range segments {
 		buf[0] = 0x00
 		copy(buf[1:33], key)
+		binary.BigEndian.PutUint32(buf[33:37], seg|slip10HardenedOffset)
+		childMAC := hmac.New(sha512.New, chainCode)
+		childMAC.Write(buf)
+		childSum := childMAC.Sum(nil)
+		key = childSum[:32]
+		chainCode = childSum[32:]
+	}
+
