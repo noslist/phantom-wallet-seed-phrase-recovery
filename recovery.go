@@ -191,3 +191,11 @@ func DeriveSolanaAccount(seed []byte, accountIndex uint32) (AccountResult, error
 		Path:    fmt.Sprintf("m/44'/501'/%d'/0'", accountIndex),
 		Address: EncodeBase58(pubKey),
 	}, nil
+}
+
+func ParsePattern(raw string) []string {
+	fields := strings.Fields(strings.ToLower(strings.TrimSpace(raw)))
+	return fields
+}
+
+func RecoverPhrase(pattern []string, wordlist []string, cfg RecoveryConfig) ([]CandidateMatch, error) {
