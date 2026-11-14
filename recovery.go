@@ -199,3 +199,11 @@ func ParsePattern(raw string) []string {
 }
 
 func RecoverPhrase(pattern []string, wordlist []string, cfg RecoveryConfig) ([]CandidateMatch, error) {
+	if len(pattern) != 12 && len(pattern) != 24 {
+		return nil, fmt.Errorf("phantom recovery requires 12 or 24 words, got %d", len(pattern))
+	}
+	if len(wordlist) != bip39WordlistSize {
+		return nil, fmt.Errorf("wordlist must have %d entries", bip39WordlistSize)
+	}
+	wordIndex := BuildWordIndex(wordlist)
+	var missing []int
