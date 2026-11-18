@@ -207,3 +207,11 @@ func RecoverPhrase(pattern []string, wordlist []string, cfg RecoveryConfig) ([]C
 	}
 	wordIndex := BuildWordIndex(wordlist)
 	var missing []int
+	working := make([]string, len(pattern))
+	for i, w := range pattern {
+		working[i] = w
+		if w == "?" {
+			missing = append(missing, i)
+			continue
+		}
+		if _, ok := wordIndex[w]; !ok {
