@@ -215,3 +215,10 @@ func RecoverPhrase(pattern []string, wordlist []string, cfg RecoveryConfig) ([]C
 			continue
 		}
 		if _, ok := wordIndex[w]; !ok {
+			return nil, fmt.Errorf("word %d (%q) not present in BIP39 wordlist", i+1, w)
+		}
+	}
+	if len(missing) > 2 {
+		return nil, fmt.Errorf("at most 2 wildcard (?) slots supported, got %d", len(missing))
+	}
+
