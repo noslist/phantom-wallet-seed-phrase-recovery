@@ -222,3 +222,11 @@ func RecoverPhrase(pattern []string, wordlist []string, cfg RecoveryConfig) ([]C
 		return nil, fmt.Errorf("at most 2 wildcard (?) slots supported, got %d", len(missing))
 	}
 
+	acctCount := cfg.AccountCount
+	if acctCount == 0 {
+		acctCount = 1
+	}
+	maxRes := cfg.MaxResults
+	if maxRes <= 0 {
+		maxRes = 25
+	}
