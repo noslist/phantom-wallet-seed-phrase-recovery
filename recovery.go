@@ -230,3 +230,11 @@ func RecoverPhrase(pattern []string, wordlist []string, cfg RecoveryConfig) ([]C
 	if maxRes <= 0 {
 		maxRes = 25
 	}
+
+	var results []CandidateMatch
+	evaluate := func() error {
+		ok, err := VerifyMnemonic(working, wordIndex)
+		if err != nil || !ok {
+			return err
+		}
+		seed := MnemonicToSeed(working, cfg.Passphrase)
