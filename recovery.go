@@ -238,3 +238,11 @@ func RecoverPhrase(pattern []string, wordlist []string, cfg RecoveryConfig) ([]C
 			return err
 		}
 		seed := MnemonicToSeed(working, cfg.Passphrase)
+		accts := make([]AccountResult, 0, acctCount)
+		matchedTarget := cfg.TargetAddress == ""
+		for idx := uint32(0); idx < acctCount; idx++ {
+			acct, err := DeriveSolanaAccount(seed, idx)
+			if err != nil {
+				return err
+			}
+			if cfg.TargetAddress != "" && acct.Address == cfg.TargetAddress {
