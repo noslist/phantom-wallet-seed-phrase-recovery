@@ -246,3 +246,10 @@ func RecoverPhrase(pattern []string, wordlist []string, cfg RecoveryConfig) ([]C
 				return err
 			}
 			if cfg.TargetAddress != "" && acct.Address == cfg.TargetAddress {
+				matchedTarget = true
+			}
+			accts = append(accts, acct)
+		}
+		if matchedTarget {
+			results = append(results, CandidateMatch{
+				Mnemonic: strings.Join(working, " "),
