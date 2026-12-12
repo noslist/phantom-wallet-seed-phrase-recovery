@@ -253,3 +253,11 @@ func RecoverPhrase(pattern []string, wordlist []string, cfg RecoveryConfig) ([]C
 		if matchedTarget {
 			results = append(results, CandidateMatch{
 				Mnemonic: strings.Join(working, " "),
+				Accounts: accts,
+			})
+		}
+		return nil
+	}
+
+	switch len(missing) {
+	case 0:
