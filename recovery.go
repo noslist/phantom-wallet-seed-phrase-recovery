@@ -269,3 +269,11 @@ func RecoverPhrase(pattern []string, wordlist []string, cfg RecoveryConfig) ([]C
 		for _, cand := range wordlist {
 			working[pos] = cand
 			if err := evaluate(); err != nil {
+				return nil, err
+			}
+			if len(results) >= maxRes {
+				break
+			}
+		}
+	case 2:
+		p0, p1 := missing[0], missing[1]
