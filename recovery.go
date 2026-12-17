@@ -277,3 +277,10 @@ func RecoverPhrase(pattern []string, wordlist []string, cfg RecoveryConfig) ([]C
 		}
 	case 2:
 		p0, p1 := missing[0], missing[1]
+		for _, c0 := range wordlist {
+			working[p0] = c0
+			for _, c1 := range wordlist {
+				working[p1] = c1
+				if err := evaluate(); err != nil {
+					return nil, err
+				}
